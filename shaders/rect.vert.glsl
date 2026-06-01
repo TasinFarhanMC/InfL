@@ -1,0 +1,21 @@
+#version 330 core
+
+#extension GL_ARB_shading_language_420pack : require
+
+layout(std140, binding = 0) uniform Space {
+  vec2 space;
+  float space_y;
+};
+
+layout(location = 0) in vec2 base_pos;
+layout(location = 1) in vec2 pos;
+layout(location = 2) in vec2 size;
+layout(location = 3) in uint color;
+
+flat out uint fColor;
+
+void main() {
+  gl_Position = vec4((base_pos * size + pos) * 2.0 / space - 1.0, 0.0, 1.0);
+  gl_Position.y *= space_y;
+  fColor = color;
+}

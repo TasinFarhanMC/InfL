@@ -1,0 +1,13 @@
+build/
+bin/
+lib/
+run/
+.cache/
+imgui.ini
+*.log
+*.data*
+*.svg*
+*.xcf*
+*.cppx
+*.hppx
+*.txt
