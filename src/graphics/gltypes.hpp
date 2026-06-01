@@ -115,22 +115,14 @@ public:
   void init(const T &initial) {
     glGenBuffers(1, &id);
     glBindBuffer(GL_UNIFORM_BUFFER, id);
-    glBufferData(GL_UNIFORM_BUFFER, sizeof(T), &initial, GL_DYNAMIC_DRAW);
+    glBufferStorage(GL_UNIFORM_BUFFER, sizeof(T), &initial, GL_DYNAMIC_STORAGE_BIT);
     LOG_INFO("Graphics/GL/UBO", "Created Uniform Buffer {}", id);
   }
-
-  void update(const T *data, int size) { glBufferData(GL_UNIFORM_BUFFER, sizeof(T) * size, data, GL_DYNAMIC_DRAW); }
 
   void bind() { glBindBuffer(GL_UNIFORM_BUFFER, id); }
   void bind_base(GLuint binding) { glBindBufferBase(GL_UNIFORM_BUFFER, binding, id); }
 
   void set(const T &value) { glBufferSubData(GL_UNIFORM_BUFFER, 0, sizeof(T), &value); }
-
-  T *map(GLenum access = GL_READ_WRITE) { return static_cast<T *>(glMapBuffer(GL_UNIFORM_BUFFER, access)); }
-  T *map_range(GLintptr offset, GLsizei count, GLbitfield access) {
-    return static_cast<T *>(glMapBufferRange(GL_UNIFORM_BUFFER, offset * sizeof(T), count * sizeof(T), access));
-  }
-  void unmap() { glUnmapBuffer(GL_UNIFORM_BUFFER); }
 
   void destroy() {
     glDeleteBuffers(1, &id);

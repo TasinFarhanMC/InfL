@@ -4,7 +4,6 @@
 
 layout(std140, binding = 0) uniform Space {
   vec2 space;
-  float space_y;
 };
 
 layout(location = 0) in vec2 base_pos;
@@ -16,6 +15,6 @@ flat out uint fColor;
 
 void main() {
   gl_Position = vec4((base_pos * size + pos) * 2.0 / space - 1.0, 0.0, 1.0);
-  gl_Position.y *= space_y;
+  gl_Position.y *= -1.0;
   fColor = color;
 }

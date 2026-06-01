@@ -2,6 +2,7 @@
 
 #include "window.hpp"
 
+#include <game.hpp>
 #include <glad/gl.h>
 #include <meta.hpp>
 #include <render/clay.hpp>
@@ -57,22 +58,28 @@ Guard init(const vec2 &percent, GLFWwindow *&window) {
   {
     int width, height;
     glfwGetFramebufferSize(window, &width, &height);
+    game::update_viewport({width, height});
     clay::update_viewport({width, height});
     LOG_INFO("Window", "Framebuffer Size: {}x{}", width, height);
 
     glfwSetFramebufferSizeCallback(window, [](GLFWwindow *window, int width, int height) {
       glViewport(0, 0, width, height);
+      game::update_viewport({width, height});
       clay::update_viewport({width, height});
     });
   }
 
   {
-    vec2 dpy;
-    glfwGetWindowContentScale(window, &dpy.x, &dpy.y);
-    LOG_INFO("Window", "Screen Dpy Scale: {}x{}", dpy.x, dpy.y);
+    vec2 dpi;
+    glfwGetWindowContentScale(window, &dpi.x, &dpi.y);
+    game::update_dpi(dpi);
+    clay::update_dpi(dpi);
+    LOG_INFO("Window", "Screen Dpi Scale: {}x{}", dpi.x, dpi.y);
 
-    clay::update_dpi(dpy);
-    glfwSetWindowContentScaleCallback(window, [](GLFWwindow *window, float x, float y) { clay::update_dpi({x, y}); });
+    glfwSetWindowContentScaleCallback(window, [](GLFWwindow *window, float x, float y) {
+      game::update_dpi({x, y});
+      clay::update_dpi({x, y});
+    });
   }
 
   glfwSetWindowSizeCallback(window, [](GLFWwindow *window, int width, int height) { size = {width, height}; });

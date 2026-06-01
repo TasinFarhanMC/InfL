@@ -13,6 +13,7 @@ DEFINE_SHADER(rect, "rect");
 DEFINE_SHADER(border, "border");
 DEFINE_SHADER(text, "text");
 DEFINE_SHADER(texture, "texture");
+DEFINE_SHADER(grid, "grid");
 
 inline constexpr int count = __COUNTER__ - 1 - base_index;
 extern const betr::Array<betr::String, count> links;

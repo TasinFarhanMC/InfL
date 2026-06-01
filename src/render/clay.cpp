@@ -17,11 +17,6 @@
 static char *clay_data;
 static vec2 frame_size(1.0f);
 
-struct SpaceUBO {
-  vec2 space;
-  float y;
-};
-
 struct RectVertex {
   Clay_BoundingBox bounding_box;
   u8vec4 color;
@@ -51,7 +46,7 @@ struct TextureVertex {
   int id;
 };
 
-static gl::UniformBuffer<SpaceUBO> space_ubo;
+static gl::UniformBuffer<vec2> space_ubo;
 static gl::Array<vec2> base_vertex(GL_ARRAY_BUFFER);
 
 static SubAlloc rect_alloc;
@@ -101,7 +96,7 @@ static void setup_base_attribs() {
 };
 
 static clay::Guard init_renderers() {
-  space_ubo.init({frame_size, -1.0f});
+  space_ubo.init(frame_size);
 
   base_vertex.init({
       {1.0f, 1.0f},
@@ -251,7 +246,7 @@ void update_viewport(vec2 size) {
     Clay_SetLayoutDimensions({frame_size.x, frame_size.y});
 
     space_ubo.bind();
-    space_ubo.set({frame_size, -1.0f});
+    space_ubo.set(frame_size);
   }
 }
 
@@ -263,7 +258,7 @@ void update_dpi(vec2 dpi) {
     Clay_SetLayoutDimensions({frame_size.x, frame_size.y});
 
     space_ubo.bind();
-    space_ubo.set({frame_size, -1.0f});
+    space_ubo.set(frame_size);
   }
 }
 void update_scale(float scale) {
@@ -273,7 +268,7 @@ void update_scale(float scale) {
   Clay_SetLayoutDimensions({frame_size.x, frame_size.y});
 
   space_ubo.bind();
-  space_ubo.set({frame_size, -1.0f});
+  space_ubo.set(frame_size);
 }
 
 Guard init(const uvec2 &size) {

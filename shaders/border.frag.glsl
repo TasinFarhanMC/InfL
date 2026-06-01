@@ -9,6 +9,5 @@ flat in vec4 fWidth; // x=left, y=top, z=right, w=bottom (passed as absolute coo
 out vec4 color;
 
 void main() {
-  vec4 dists = vec4(uv - fWidth.xy, fWidth.zw - uv);
-  color = unpackUnorm4x8(fColor) * step(min(min(dists.x, dists.y), min(dists.z, dists.w)), 0.0);
+  color = unpackUnorm4x8(fColor) * float(any(lessThanEqual(uv, fWidth.xy)) || any(greaterThanEqual(uv, fWidth.zw)));
 }
